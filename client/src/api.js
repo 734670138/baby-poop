@@ -1,6 +1,8 @@
 // 宝宝上厕所 · REST API 封装
-// BASE 由环境变量驱动：Web 开发用 /api（Vite 代理），APK 用 .env.production 配公网域名
-const BASE = import.meta.env.VITE_API_BASE || '/api';
+// BASE 由环境变量 VITE_API_BASE 驱动（GitHub Actions 注入或 .env.production）；
+// 未注入时回退到 CloudBase 后端默认域名，确保 APK 即使没配 Secret 也能直接联网。
+const FALLBACK_BASE = 'https://babypoop-server-285028-10-1308227787.sh.run.tcloudbase.com';
+const BASE = import.meta.env.VITE_API_BASE || FALLBACK_BASE;
 
 // Token 管理（Phase 3 会换 Capacitor Preferences，这里封装便于替换）
 const LS_TOKEN = 'baby-poop:token';
