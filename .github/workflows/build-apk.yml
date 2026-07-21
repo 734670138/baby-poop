@@ -52,6 +52,13 @@ jobs:
         working-directory: client
         run: npx cap sync android
 
+      # Windows 生成的 gradlew 可能丢失可执行权限或带 CRLF，Ubuntu 上运行会报 126
+      - name: Fix gradlew permissions
+        working-directory: client/android
+        run: |
+          sed -i 's/\r$//' gradlew
+          chmod +x gradlew
+
       - name: Build debug APK
         working-directory: client/android
         run: ./gradlew assembleDebug --no-daemon
