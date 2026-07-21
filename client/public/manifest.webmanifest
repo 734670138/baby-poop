@@ -1,0 +1,20 @@
+{
+  "name": "宝宝上厕所",
+  "short_name": "宝宝上厕所",
+  "description": "一起拉屎，双倍快乐！记录排便、双排搭子、互相鼓励提醒。",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FFF4E0",
+  "theme_color": "#8B5E34",
+  "lang": "zh-CN",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

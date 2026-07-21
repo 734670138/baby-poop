@@ -1,0 +1,34 @@
+# ============ 依赖 ============
+node_modules/
+server/node_modules/
+client/node_modules/
+
+# ============ 构建产物 ============
+client/dist/
+dist/
+
+# ============ 环境变量（含密钥，严禁提交！） ============
+.env
+.env.*
+!.env.example
+server/.env
+client/.env
+client/.env.production
+client/.env.local
+
+# ============ 日志 ============
+logs/
+*.log
+
+# ============ Android 工程：保留源码，忽略生成物 ============
+# 重要：client/android/ 整个目录需提交（CI 用 Capacitor 它来出 APK），不要整体忽略
+client/android/.gradle/
+client/android/local.properties
+client/android/**/build/
+client/android/app/src/main/assets/public/
+
+# ============ 系统 / 编辑器 ============
+.DS_Store
+.idea/
+.vscode/
+Thumbs.db

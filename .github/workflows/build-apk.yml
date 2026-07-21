@@ -1,0 +1,63 @@
+name: Build Android APK
+
+# 触发方式：
+# 1) 手动：GitHub 仓库 → Actions → Build Android APK → Run workflow
+# 2) 自动：推送代码到 main 分支时自动出包
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Setup Java (JDK 17, required by Android Gradle)
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      # 安装 Android SDK 命令行工具并自动接受许可协议，设置 ANDROID_HOME
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+
+      # compileSdk / targetSdk = 34（见 client/android/variables.gradle）
+      - name: Install Android SDK platform & build-tools
+        run: sdkmanager "platforms;android-34" "build-tools;34.0.0"
+
+      # 把云托管域名写进 client/.env.production（该文件已被 .gitignore 忽略，不能提交）
+      # 必须在 vite build 之前完成
+      - name: Inject VITE_API_BASE
+        run: printf 'VITE_API_BASE=%s\n' "${{ secrets.VITE_API_BASE }}" > client/.env.production
+
+      - name: Install client dependencies
+        working-directory: client
+        run: npm install
+
+      - name: Build web assets (vite build → client/dist)
+        working-directory: client
+        run: npm run build
+
+      # 把 dist 同步进 Android 工程（生成 res/xml/config.xml、拷贝 assets）
+      - name: Sync Capacitor Android
+        working-directory: client
+        run: npx cap sync android
+
+      - name: Build debug APK
+        working-directory: client/android
+        run: ./gradlew assembleDebug --no-daemon
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: app-debug.apk
+          path: client/android/app/build/outputs/apk/debug/app-debug.apk

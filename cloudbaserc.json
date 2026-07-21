@@ -1,0 +1,23 @@
+{
+  "$schema": "https://framework.cloudbase.net/schema.json",
+  "envId": "your-cloudbase-env-id",
+  "framework": {
+    "name": "baby-poop",
+    "plugins": {
+      "server": {
+        "use": "@cloudbase/framework-plugin-container",
+        "inputs": {
+          "name": "babypoop-server",
+          "path": "server",
+          "dockerfile": "Dockerfile",
+          "containerPort": 3000,
+          "envVariables": {
+            "NODE_ENV": "production",
+            "DB_SSL": "true"
+          },
+          "serviceStated": true
+        }
+      }
+    }
+  }
+}

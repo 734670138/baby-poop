@@ -1,0 +1,129 @@
+{
+  "users": {
+    "186e7267-619a-477a-acfd-f58b39462d87": {
+      "id": "186e7267-619a-477a-acfd-f58b39462d87",
+      "nickname": "神秘宝子",
+      "avatar_emoji": "💩",
+      "device_id": "web",
+      "partner_id": null,
+      "created_at": 1784546399109
+    },
+    "6d2fc66b-4838-4e9c-8884-c077c37e2174": {
+      "id": "6d2fc66b-4838-4e9c-8884-c077c37e2174",
+      "nickname": "神秘宝子",
+      "avatar_emoji": "💩",
+      "device_id": "web",
+      "partner_id": null,
+      "created_at": 1784546421585
+    },
+    "u-om00ba1fhbcmrt51nvg": {
+      "id": "u-om00ba1fhbcmrt51nvg",
+      "nickname": "神秘的小六",
+      "avatar_emoji": "💩",
+      "device_id": "web",
+      "partner_id": "u-xzm6gq2c0omrt55rka",
+      "created_at": 1784546727968
+    },
+    "u-xzm6gq2c0omrt55rka": {
+      "id": "u-xzm6gq2c0omrt55rka",
+      "nickname": "奥斯卡",
+      "avatar_emoji": "🍑",
+      "device_id": "web",
+      "partner_id": "u-om00ba1fhbcmrt51nvg",
+      "created_at": 1784546919595
+    }
+  },
+  "pairings": {
+    "E7RW": {
+      "code": "E7RW",
+      "inviter_id": "186e7267-619a-477a-acfd-f58b39462d87",
+      "invitee_id": "u-om00ba1fhbcmrt51nvg",
+      "status": "expired",
+      "created_at": 1784546623377
+    },
+    "Z22D": {
+      "code": "Z22D",
+      "inviter_id": "u-om00ba1fhbcmrt51nvg",
+      "invitee_id": "u-xzm6gq2c0omrt55rka",
+      "status": "linked",
+      "created_at": 1784546945488
+    }
+  },
+  "records": [
+    {
+      "id": "b2624770-231f-4db7-8887-e33902bb0530",
+      "user_id": "u-om00ba1fhbcmrt51nvg",
+      "time": 1784546820000,
+      "color": "brown",
+      "status": "smooth",
+      "shape": 5,
+      "note": "",
+      "created_at": 1784546849272
+    },
+    {
+      "id": "6904d3b9-1de1-49bd-8ac4-46da8149178c",
+      "user_id": "u-xzm6gq2c0omrt55rka",
+      "time": 1784547000000,
+      "color": "red",
+      "status": "constipated",
+      "shape": 4,
+      "note": "不可描述",
+      "created_at": 1784547027285
+    }
+  ],
+  "interactions": [
+    {
+      "id": "2305aefe-6ab6-48b0-80ba-466c39d72ccc",
+      "from_id": "u-om00ba1fhbcmrt51nvg",
+      "to_id": "186e7267-619a-477a-acfd-f58b39462d87",
+      "type": "encourage",
+      "text": "别怂，屎在等你",
+      "created_at": 1784546817178
+    },
+    {
+      "id": "090660fd-7b0f-4aed-89cc-0d527bc69312",
+      "from_id": "u-om00ba1fhbcmrt51nvg",
+      "to_id": "186e7267-619a-477a-acfd-f58b39462d87",
+      "type": "heart",
+      "text": "爱心已送达，拉得安心",
+      "created_at": 1784546820413
+    },
+    {
+      "id": "fc7e56b9-3898-45cd-8e62-6ae64aa727b5",
+      "from_id": "u-om00ba1fhbcmrt51nvg",
+      "to_id": "186e7267-619a-477a-acfd-f58b39462d87",
+      "type": "toilet_paper",
+      "text": "擦屁屁专用纸",
+      "created_at": 1784546823484
+    }
+  ],
+  "reminders": [
+    {
+      "id": "807492b2-0024-4fcf-8613-d8b165f6d44a",
+      "owner_id": "u-om00ba1fhbcmrt51nvg",
+      "target_id": "186e7267-619a-477a-acfd-f58b39462d87",
+      "fire_at": null,
+      "message": "定时提醒：去蹲坑！",
+      "enabled": true,
+      "created_at": 1784546768133
+    },
+    {
+      "id": "dbec5f21-2428-496b-9e5c-b5d0e9283a17",
+      "owner_id": "186e7267-619a-477a-acfd-f58b39462d87",
+      "target_id": "u-om00ba1fhbcmrt51nvg",
+      "fire_at": null,
+      "message": "定时提醒：去蹲坑！",
+      "enabled": true,
+      "created_at": 1784546787759
+    },
+    {
+      "id": "d06400cc-4fe9-4e68-80ea-ac058fd27aaa",
+      "owner_id": "u-om00ba1fhbcmrt51nvg",
+      "target_id": "186e7267-619a-477a-acfd-f58b39462d87",
+      "fire_at": null,
+      "message": "便意来了别忍，冲！",
+      "enabled": true,
+      "created_at": 1784546827543
+    }
+  ]
+}

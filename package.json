@@ -1,0 +1,17 @@
+{
+  "name": "baby-poop",
+  "version": "1.0.0",
+  "private": true,
+  "description": "宝宝上厕所 · 一起拉屎，双倍快乐（PWA + Node 实时双人同步）",
+  "type": "module",
+  "scripts": {
+    "install:all": "npm install && npm --prefix server install && npm --prefix client install",
+    "dev": "concurrently -n SERVER,CLIENT -c green,cyan \"npm --prefix server run dev\" \"npm --prefix client run dev\"",
+    "build": "npm --prefix client install && npm --prefix client run build",
+    "start": "npm --prefix server install && node server/index.js",
+    "serve": "node server/index.js"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}
