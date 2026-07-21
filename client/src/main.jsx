@@ -7,41 +7,41 @@ import './theme.css';
 
 // Capacitor 原生平台初始化（Web 端自动跳过，不影响 PWA）
 async function initCapacitor() {
-  try {
-    const { Capacitor } = await import('@capacitor/core');
-    if (!Capacitor.isNativePlatform()) return; // Web/PWA 跳过
+  const { Capacitor } = await import('@capacitor/core');
+  if (!Capacitor.isNativePlatform()) return; // Web/PWA 跳过
 
-    // 状态栏
+  // 每个原生能力单独 try/catch，任一失败都不影响首屏
+  const safe = async (label, fn) => {
+    try {
+      await fn();
+    } catch (e) {
+      console.warn(`[capacitor] ${label} 失败（已忽略）:`, e?.message || e);
+    }
+  };
+
+  // 状态栏
+  await safe('StatusBar', async () => {
     const { StatusBar, Style } = await import('@capacitor/status-bar');
     await StatusBar.setStyle({ style: Style.Light });
     await StatusBar.setBackgroundColor({ color: '#fff8f0' });
+  });
 
-    // 隐藏闪屏
+  // 隐藏闪屏
+  await safe('SplashScreen', async () => {
     const { SplashScreen } = await import('@capacitor/splash-screen');
     await SplashScreen.hide();
+  });
 
-    // 本地通知权限（定时提醒用）
+  // 本地通知权限（定时提醒用，无需 Firebase）
+  await safe('LocalNotifications', async () => {
     const { LocalNotifications } = await import('@capacitor/local-notifications');
     await LocalNotifications.requestPermissions();
+  });
 
-    // FCM 推送注册（app 后台/关闭时收搭子互动、定时提醒）
-    const { PushNotifications } = await import('@capacitor/push-notifications');
-    await PushNotifications.requestPermissions();
-    await PushNotifications.register();
-    PushNotifications.addListener('registration', async ({ token }) => {
-      try {
-        const { api } = await import('./api.js');
-        await api.saveFcmToken(token);
-      } catch {}
-    });
-    PushNotifications.addListener('pushNotificationReceived', (n) => {
-      console.log('[fcm] 前台收到推送:', n.title, n.body);
-    });
+  // 注意：本项目未接入 Firebase / FCM，PushNotifications 在原生层会崩溃，已禁用。
+  // 实时双排走 Socket.IO，定时提醒走 LocalNotifications，无需 FCM 推送。
 
-    console.log('[capacitor] 原生平台初始化完成');
-  } catch (e) {
-    console.warn('[capacitor] 初始化失败（Web 端可忽略）:', e.message);
-  }
+  console.log('[capacitor] 原生平台初始化完成');
 }
 
 createRoot(document.getElementById('root')).render(
