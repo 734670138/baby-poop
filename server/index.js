@@ -13,7 +13,7 @@ import { signToken, hashPassword, comparePassword, requireAuth, optionalAuth, so
 import { ping } from './db.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const PORT = process.env.PORT || 3001;
+const PORT = process.env.PORT || 3000;
 const CLIENT_DIST = path.join(__dirname, '../client/dist');
 
 const app = express();
