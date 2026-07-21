@@ -96,9 +96,9 @@ tcb framework deploy --envId <你的环境ID>
 
 | 变量名 | 值 | 说明 |
 |--------|----|------|
-| `DATABASE_URL` | `postgres://用户名:密码@内网地址:5432/<实际数据库名>?sslmode=require` | CloudBase SQL 连接串（内网地址优先；库名用实例默认库，不是 babypoop） |
+| `DATABASE_URL` | `postgres://用户名:密码@地址:5432/<实际数据库名>` | CloudBase SQL 连接串（**不要带 `?sslmode=require`**；库名用实例默认库，不是 babypoop） |
 | `JWT_SECRET` | `openssl rand -hex 32` 生成的 64 位十六进制串 | 账号 JWT 签名密钥，**务必随机且保密** |
-| `DB_SSL` | `true` | TencentDB PostgreSQL 要求 SSL |
+| `DB_SSL` | `false` | CloudBase SQL 型数据库实例默认不接受 SSL 连接 |
 | `NODE_ENV` | `production` | 关闭 pg-mem 开发模式、走真实 PostgreSQL |
 
 > ⚠️ 不要在这些变量里填 `PORT`——云托管会自动注入 `PORT`，我们的 `index.js` 已读取。
@@ -143,7 +143,7 @@ tcb framework deploy --envId <你的环境ID>
 
 - **WebSocket 实时双排连不上？** 云托管默认支持 WS 升级，无需特殊配置。若用自定义域名，确认 DNS CNAME 已生效且证书有效。前端日志看 Socket.IO 是否 `connected`。
 - **CORS 跨域？** 后端已 `app.use(cors())` 全开，APK/网页都不会被拦。
-- **PostgreSQL 连不上？** 90% 是 `DB_SSL` 没设 `true`（TencentDB 强制 SSL），或 `DATABASE_URL` 用了外网地址但实例未开公网、或地域不一致导致内网不通。
+- **PostgreSQL 连不上 / 报 `The server does not support SSL connections`？** CloudBase SQL 型数据库实例默认**不支持 SSL**，请把 `DB_SSL` 设为 `false`，并**删除 `DATABASE_URL` 里的 `?sslmode=require`**，然后重新部署。如果是云数据库 TencentDB for PostgreSQL（非 CloudBase SQL 型），通常要求 SSL，此时 `DB_SSL=true` 并保留 `sslmode=require`。
 - **容器一直「部署中 / 启动失败」？** 看构建日志：多半是 `DATABASE_URL` 缺失导致健康检查失败，或 Dockerfile 构建出错。先确保环境变量已填再部署。
 - **费用？** 云托管按量（CPU/内存/流量），小流量基本在免费额度内；PostgreSQL 新用户有免费实例，超出后约 ¥50~100/月。比自建 VPS 省心，且自动扩缩容。
 
