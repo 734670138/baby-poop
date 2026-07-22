@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useStore } from '../store.jsx';
-import { api } from '../api.js';
+import { api, API_BASE } from '../api.js';
 import { EMOJI_CHOICES, getStreakTitle } from '../data.js';
 import Sheet from '../components/Sheet.jsx';
 import LoginForm from '../components/LoginForm.jsx';
@@ -12,6 +12,17 @@ export default function Mine() {
   const nav = useNavigate();
   const [emojiSheet, setEmojiSheet] = useState(false);
   const [reminderSheet, setReminderSheet] = useState(false);
+  const [diag, setDiag] = useState(null);
+  const testBackend = async () => {
+    setDiag('测试中…');
+    try {
+      const r = await fetch(API_BASE + '/api/health');
+      const j = await r.json();
+      setDiag('OK · ' + JSON.stringify(j).slice(0, 140));
+    } catch (e) {
+      setDiag('FAIL · ' + e.message);
+    }
+  };
   const [name, setName] = useState(me?.nickname || '');
   const [editing, setEditing] = useState(false);
 
@@ -51,6 +62,12 @@ export default function Mine() {
         <div className="card center" style={{ marginTop: 14, padding: 14 }}>
           <div className="muted" style={{ fontSize: 13 }}>游客模式 · ID：{userId?.slice(0, 8)}</div>
           <div className="muted" style={{ fontSize: 12, marginTop: 4 }}>注册账号可备份资料与搭子关系</div>
+        </div>
+        <div className="card" style={{ marginTop: 12, padding: 12, fontSize: 12 }}>
+          <div className="muted">调试 · 后端地址</div>
+          <div style={{ wordBreak: 'break-all', marginTop: 4 }}>{API_BASE}</div>
+          <button onClick={testBackend} style={{ marginTop: 8, fontSize: 12 }}>测试后端连通性</button>
+          {diag && <div style={{ marginTop: 6, color: diag.startsWith('OK') ? '#2e7d32' : '#c62828', wordBreak: 'break-all' }}>{diag}</div>}
         </div>
         <div className="center" style={{ marginTop: 18 }}>
           <div className="slogan">一起拉屎，双倍快乐 💩</div>
@@ -121,6 +138,12 @@ export default function Mine() {
         )}
       </div>
 
+      <div className="card" style={{ marginTop: 12, padding: 12, fontSize: 12 }}>
+        <div className="muted">调试 · 后端地址</div>
+        <div style={{ wordBreak: 'break-all', marginTop: 4 }}>{API_BASE}</div>
+        <button onClick={testBackend} style={{ marginTop: 8, fontSize: 12 }}>测试后端连通性</button>
+        {diag && <div style={{ marginTop: 6, color: diag.startsWith('OK') ? '#2e7d32' : '#c62828', wordBreak: 'break-all' }}>{diag}</div>}
+      </div>
       <div className="center" style={{ marginTop: 18 }}>
         <button onClick={logout} style={{ background: 'none', border: 'none', color: '#999', fontSize: 13, cursor: 'pointer' }}>
           退出登录

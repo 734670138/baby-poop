@@ -9,17 +9,25 @@ const BASE = typeof INJECTED_BASE === 'string' && /^https?:\/\//.test(INJECTED_B
 const LS_TOKEN = 'baby-poop:token';
 export const getToken = () => localStorage.getItem(LS_TOKEN);
 export const setToken = (t) => (t ? localStorage.setItem(LS_TOKEN, t) : localStorage.removeItem(LS_TOKEN));
+// 导出当前生效的后端地址，供 UI 调试显示（诊断连的是哪个域名）
+export const API_BASE = BASE;
 
 async function req(path, options = {}) {
   const token = getToken();
   const headers = { 'Content-Type': 'application/json' };
   if (token) headers['Authorization'] = 'Bearer ' + token;
-  const res = await fetch(BASE + path, { headers, ...options });
+  let res;
+  try {
+    res = await fetch(BASE + path, { headers, ...options });
+  } catch (e) {
+    // 网络层失败（DNS/连接被拒/CORS/证书）。把 BASE 带上便于在手机上诊断到底是连的哪个地址
+    throw new Error(`连不上后端[${BASE}]：${e.message}`);
+  }
   let data;
   try {
     data = await res.json();
   } catch {
-    throw new Error('服务器开小差了');
+    throw new Error(`后端无有效响应[${BASE}]（可能连到了非预期服务器）`);
   }
   if (!data.ok) throw new Error(data.error || '请求失败');
   return data;
