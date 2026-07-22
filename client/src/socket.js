@@ -1,13 +1,13 @@
 // 宝宝上厕所 · Socket.IO 客户端封装
 import { io } from 'socket.io-client';
-import { getToken } from './api.js';
+import { getToken, API_BASE } from './api.js';
 
 let socket = null;
 
 export function connectSocket(userId, handlers = {}, token = null) {
   if (socket) disconnectSocket();
   const t = token || getToken();
-  socket = io({
+  socket = io(API_BASE, {
     auth: t ? { token: t } : { userId },
     transports: ['websocket', 'polling'],
     reconnectionDelay: 800,

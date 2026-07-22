@@ -16,9 +16,12 @@ async function req(path, options = {}) {
   const token = getToken();
   const headers = { 'Content-Type': 'application/json' };
   if (token) headers['Authorization'] = 'Bearer ' + token;
+  // 后端所有接口都挂载在 /api 前缀下；前端调用时可能写 /auth/register 也可能写 /api/auth/register，统一补前缀避免漏写
+  const API_PREFIX = '/api';
+  const fullPath = path.startsWith(API_PREFIX + '/') ? path : API_PREFIX + path;
   let res;
   try {
-    res = await fetch(BASE + path, { headers, ...options });
+    res = await fetch(BASE + fullPath, { headers, ...options });
   } catch (e) {
     // 网络层失败（DNS/连接被拒/CORS/证书）。把 BASE 带上便于在手机上诊断到底是连的哪个地址
     throw new Error(`连不上后端[${BASE}]：${e.message}`);
